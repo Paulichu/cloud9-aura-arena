@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aura Arena — Cloud9 booth mini game</title>
+<meta name="description" content="A 45-second cobalt reflex arena with Aura. Tap the orbs, skip the decoys, keep the combo.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="shell">
+  <header class="top glass">
+    <div class="brand">
+      <svg class="aura-face" viewBox="0 0 120 90" role="img" aria-label="Aura robot face">
+        <rect x="8" y="10" width="104" height="70" rx="26" class="face-plate"/>
+        <circle cx="42" cy="42" r="9" class="eye"/>
+        <circle cx="78" cy="42" r="9" class="eye"/>
+        <path d="M42 64 Q60 74 78 64" class="mouth"/>
+        <line x1="60" y1="10" x2="60" y2="2" class="antenna"/>
+        <circle cx="60" cy="4" r="3.5" class="antenna-dot"/>
+      </svg>
+      <div>
+        <h1>Aura Arena</h1>
+        <p data-i18n="tagline">45 seconds. Tap the orbs, skip the decoys, keep the combo.</p>
+      </div>
+    </div>
+    <div class="controls">
+      <label>
+        <span data-i18n="difficulty">Difficulty</span>
+        <select id="difficulty">
+          <option value="booth" selected>Booth 45s</option>
+          <option value="chill">Chill 60s</option>
+          <option value="pro">Pro 60s</option>
+        </select>
+      </label>
+      <button id="lang" type="button" aria-label="Language / Język">PL</button>
+      <button id="sound" type="button" aria-pressed="false">🔇</button>
+    </div>
+  </header>
+
+  <section class="hud glass" aria-live="polite">
+    <div><span data-i18n="score">Score</span><strong id="score">0</strong></div>
+    <div><span data-i18n="time">Time</span><strong id="time">45.0</strong></div>
+    <div><span>Combo</span><strong id="combo">×1</strong></div>
+    <div><span data-i18n="accuracy">Accuracy</span><strong id="accuracy">100%</strong></div>
+    <div class="bar" aria-hidden="true"><div id="timebar"></div></div>
+  </section>
+
+  <section id="arena" class="arena glass" aria-label="Game arena">
+    <div id="overlay" class="overlay">
+      <h2 id="overlay-title">Aura Arena</h2>
+      <p id="overlay-text" data-i18n="howto">Cobalt orbs score. Gold orbs score triple. Red decoys cost 150 and break your combo — let them fade.</p>
+      <div id="result" class="result" hidden></div>
+      <button id="start" class="start" type="button" data-i18n="play">▶ Play</button>
+      <p class="hint" data-i18n="hint">Mouse, touch, or Tab + Enter. Space pauses.</p>
+      <p id="best" class="best"></p>
+    </div>
+  </section>
+
+  <footer class="foot glass">
+    <button id="pause" type="button" disabled data-i18n="pause">Pause</button>
+    <button id="reset" type="button" data-i18n="reset">Reset</button>
+    <span data-i18n="honest">Runs fully in your browser. No account, no tracking, best score stays on this device.</span>
+  </footer>
+</main>
+<script src="game-core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
