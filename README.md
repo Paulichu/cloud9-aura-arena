@@ -1,5 +1,9 @@
 # Aura Arena — Cloud9 booth mini game
 
+## Project status and scope
+
+This repository is a lightweight browser mini-game prepared for the Cloud9 x JetBrains event. The README's event-tooling note is intentional: do not claim that WebStorm or Junie was used unless that use has actually been completed and can be verified. The game itself is a standalone demo; it does not imply a production service or backend.
+
 A 45-second cobalt reflex game built for the **Cloud9 x JetBrains: Sky's The Limit**
 hackathon, **Category 3 (Event Mini Game)**: something a fan can walk up to at a
 booth, understand in three seconds, and finish in under a minute.
